@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pastel Mail ♡</title>
+<title>Contáctanos ♡</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
@@ -216,8 +216,8 @@ button:disabled {
 
     <header class="header">
         <div class="envelope">✉️</div>
-        <h1>Pastel Mail</h1>
-        <p class="subtitle">Un pequeño espacio para enviar tus mensajes ♡</p>
+        <h1>Contáctanos</h1>
+        <p class="subtitle">Estamos aquí para leerte ♡</p>
     </header>
 
     <form id="email-form">
@@ -268,13 +268,13 @@ const SERVICE_ID = "TU_ID_DE_SERVICIO";
 const TEMPLATE_ID = "TU_ID_DE_PLANTILLA";
 const PUBLIC_KEY = "TU_CLAVE_PUBLICA";
 
-const form = document.getElementById("email-form");
-const button = document.getElementById("send-button");
-const status = document.getElementById("status");
-
 emailjs.init({
     publicKey: PUBLIC_KEY
 });
+
+const form = document.getElementById("email-form");
+const button = document.getElementById("send-button");
+const status = document.getElementById("status");
 
 form.addEventListener("submit", async function(event) {
     event.preventDefault();
