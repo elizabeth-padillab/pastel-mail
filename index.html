@@ -233,9 +233,50 @@ button:disabled {
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
 <script>
-// CONFIGURAREMOS EMAILJS EN EL SIGUIENTE PASO.
-</script>
 
-</body>
-</html>
+const SERVICE_ID = "service_ygtmf2e";
+const TEMPLATE_ID = "template_rghjxgj ";
+const PUBLIC_KEY = "BW06FDYWbkyiZKnj6";
+
+const form = document.getElementById("email-form");
+const button = document.getElementById("send-button");
+const status = document.getElementById("status");
+
+form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    button.disabled = true;
+    button.textContent = "Enviando tu mensajito... ♡";
+    status.textContent = "";
+
+    const templateParams = {
+        name: document.getElementById("name").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        to_email: document.getElementById("to_email").value.trim(),
+        subject: document.getElementById("subject").value.trim(),
+        message: document.getElementById("message").value.trim()
+    };
+
+    try {
+        await emailjs.send(
+            SERVICE_ID,
+            TEMPLATE_ID,
+            templateParams,
+            { publicKey: PUBLIC_KEY }
+        );
+
+        status.textContent = "¡Mensaje enviado correctamente! 💌";
+        status.style.color = "#65a77b";
+        form.reset();
+
+    } catch (error) {
+        console.error(error);
+        status.textContent = "No se pudo enviar. Inténtalo nuevamente.";
+        status.style.color = "#d66b85";
+
+    } finally {
+        button.disabled = false;
+        button.textContent = "Enviar mensajito ♡";
+    }
+});
 
