@@ -1,1 +1,241 @@
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pastel Mail ✉️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --pink: #f5b9ce;
+    --pink-dark: #df8eae;
+    --yellow: #fff0b5;
+    --cream: #fffdf6;
+    --text: #765b63;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Nunito', sans-serif;
+    background: var(--yellow);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 16px;
+    overflow-x: hidden;
+}
+
+.decoration {
+    position: fixed;
+    font-size: 35px;
+    opacity: .65;
+    pointer-events: none;
+}
+
+.d1 { top: 8%; left: 9%; }
+.d2 { top: 17%; right: 10%; }
+.d3 { bottom: 12%; left: 13%; }
+.d4 { bottom: 10%; right: 12%; }
+
+.container {
+    width: 100%;
+    max-width: 540px;
+    background: var(--cream);
+    padding: 42px;
+    border-radius: 30px;
+    box-shadow: 0 15px 40px #b58b6b24;
+    border: 2px solid white;
+    position: relative;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.envelope {
+    width: 76px;
+    height: 76px;
+    background: var(--pink);
+    border-radius: 24px;
+    display: grid;
+    place-items: center;
+    font-size: 38px;
+    margin: 0 auto 15px;
+    transform: rotate(-5deg);
+}
+
+h1 {
+    font-size: 32px;
+    font-weight: 900;
+    color: #bd7794;
+}
+
+.subtitle {
+    margin-top: 7px;
+    font-size: 14px;
+    color: #a58b91;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+label {
+    font-size: 13px;
+    font-weight: 800;
+    color: #99727e;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #f5e5e8;
+    border-radius: 14px;
+    background: white;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--text);
+    transition: .2s;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 4px #f5b9ce25;
+}
+
+textarea {
+    min-height: 125px;
+    resize: vertical;
+}
+
+button {
+    margin-top: 8px;
+    border: none;
+    border-radius: 15px;
+    padding: 16px;
+    background: var(--pink);
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: .25s;
+}
+
+button:hover {
+    background: var(--pink-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 15px #df8eae45;
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.status {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 800;
+    min-height: 20px;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 12px;
+    color: #b49da3;
+}
+
+@media(max-width: 500px) {
+    .container { padding: 28px 22px; }
+    h1 { font-size: 27px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="decoration d1">✿</div>
+<div class="decoration d2">♡</div>
+<div class="decoration d3">✧</div>
+<div class="decoration d4">🌷</div>
+
+<main class="container">
+
+    <header class="header">
+        <div class="envelope">✉️</div>
+        <h1>Pastel Mail</h1>
+        <p class="subtitle">Un pequeño espacio para enviar tus mensajes ♡</p>
+    </header>
+
+    <form id="email-form">
+
+        <div class="field">
+            <label for="name">Tu nombre</label>
+            <input id="name" type="text" placeholder="¿Cómo te llamas?" required>
+        </div>
+
+        <div class="field">
+            <label for="email">Tu correo electrónico</label>
+            <input id="email" type="email" placeholder="tucorreo@ejemplo.com" required>
+        </div>
+
+        <div class="field">
+            <label for="to_email">Correo del destinatario</label>
+            <input id="to_email" type="email" placeholder="destinatario@ejemplo.com" required>
+        </div>
+
+        <div class="field">
+            <label for="subject">Asunto</label>
+            <input id="subject" type="text" placeholder="¿De qué trata tu mensaje?" required>
+        </div>
+
+        <div class="field">
+            <label for="message">Tu mensaje</label>
+            <textarea id="message" placeholder="Escribe algo bonito..." required></textarea>
+        </div>
+
+        <button id="send-button" type="submit">
+            Enviar mensajito ♡
+        </button>
+
+        <p class="status" id="status"></p>
+
+    </form>
+
+    <footer class="footer">
+        Hecho con cariño y un poquito de magia ✧
+    </footer>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+// CONFIGURAREMOS EMAILJS EN EL SIGUIENTE PASO.
+</script>
+
+</body>
+</html>
+
