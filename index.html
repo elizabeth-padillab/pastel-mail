@@ -226,27 +226,32 @@ button:disabled {
 
         <div class="field">
             <label for="name">Tu nombre</label>
-            <input id="name" type="text" placeholder="¿Cómo te llamas?" required>
+            <input id="name" type="text"
+            placeholder="¿Cómo te llamas?" required>
         </div>
 
         <div class="field">
             <label for="email">Tu correo electrónico</label>
-            <input id="email" type="email" placeholder="tucorreo@ejemplo.com" required>
+            <input id="email" type="email"
+            placeholder="tucorreo@ejemplo.com" required>
         </div>
 
         <div class="field">
             <label for="to_email">Correo del destinatario</label>
-            <input id="to_email" type="email" placeholder="destinatario@ejemplo.com" required>
+            <input id="to_email" type="email"
+            placeholder="destinatario@ejemplo.com" required>
         </div>
 
         <div class="field">
             <label for="subject">Asunto</label>
-            <input id="subject" type="text" placeholder="¿De qué trata tu mensaje?" required>
+            <input id="subject" type="text"
+            placeholder="¿De qué trata tu mensaje?" required>
         </div>
 
         <div class="field">
             <label for="message">Tu mensaje</label>
-            <textarea id="message" placeholder="Escribe tu mensajito..." required></textarea>
+            <textarea id="message"
+            placeholder="Escribe tu mensajito..." required></textarea>
         </div>
 
         <button id="send-button" type="submit">
@@ -266,33 +271,71 @@ button:disabled {
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
 <script>
+/* =================================
+   CONFIGURACIÓN DE EMAILJS
+================================= */
+
 const SERVICE_ID = "service_ygtmf2e";
 const TEMPLATE_ID = "template_rghjxgj";
 const PUBLIC_KEY = "xSunr1NgBw096lqqr";
+
+/* =================================
+   ELEMENTOS DEL FORMULARIO
+================================= */
 
 const form = document.getElementById("email-form");
 const button = document.getElementById("send-button");
 const status = document.getElementById("status");
 
-function showError(message) {
+let emailReady = false;
+
+/* =================================
+   INICIALIZAR EMAILJS
+================================= */
+
+function showStatus(message, color) {
     status.textContent = message;
-    status.style.color = "#c34d70";
+    status.style.color = color;
 }
 
-if (typeof emailjs === "undefined") {
-    showError("No se pudo cargar EmailJS. Comprueba tu conexión a internet.");
+if (typeof emailjs !== "undefined") {
+    try {
+        emailjs.init({
+            publicKey: PUBLIC_KEY
+        });
+        emailReady = true;
+    } catch (error) {
+        console.error("Error al iniciar EmailJS:", error);
+        showStatus(
+            "No se pudo iniciar EmailJS. Comprueba la configuración.",
+            "#c34d70"
+        );
+    }
 } else {
-    emailjs.init({
-        publicKey: PUBLIC_KEY
-    });
+    showStatus(
+        "No se pudo cargar EmailJS. Comprueba tu conexión.",
+        "#c34d70"
+    );
 }
+
+/* =================================
+   ENVÍO DEL MENSAJE
+================================= */
 
 form.addEventListener("submit", async function(event) {
     event.preventDefault();
 
+    if (!emailReady) {
+        showStatus(
+            "EmailJS no está disponible. Recarga la página e inténtalo de nuevo.",
+            "#c34d70"
+        );
+        return;
+    }
+
     button.disabled = true;
     button.textContent = "Enviando tu mensajito... ♡";
-    status.textContent = "";
+    showStatus("Conectando con EmailJS...", "#a27686");
 
     const templateParams = {
         name: document.getElementById("name").value.trim(),
@@ -303,35 +346,36 @@ form.addEventListener("submit", async function(event) {
     };
 
     try {
-        if (
-            SERVICE_ID === "service_ygtmf2e" ||
-            TEMPLATE_ID === "template_rghjxgj" ||
-            PUBLIC_KEY === "xSunr1NgBw096lqqr"
-        ) {
-            throw new Error("Faltan los identificadores reales de EmailJS en el código.");
-        }
-
         const response = await emailjs.send(
             SERVICE_ID,
             TEMPLATE_ID,
             templateParams
         );
 
-        status.textContent = "¡Mensaje enviado correctamente! 💌";
-        status.style.color = "#65a77b";
+        console.log("EmailJS respondió:", response);
+
+        showStatus(
+            "¡Mensaje enviado correctamente! 💌",
+            "#65a77b"
+        );
+
         form.reset();
 
     } catch (error) {
-        console.error("Error de EmailJS:", error);
+        console.error("Error completo de EmailJS:", error);
 
-        const errorCode = error?.status || "Sin código";
-        const errorMessage = error?.text || error?.message || "Error desconocido";
+        const errorCode = error.status || "Desconocido";
+        const errorMessage =
+            error.text ||
+            error.message ||
+            "No se pudo determinar el error.";
 
-        showError(
+        showStatus(
             "No se pudo enviar. Código: " +
             errorCode +
             ". Motivo: " +
-            errorMessage
+            errorMessage,
+            "#c34d70"
         );
 
     } finally {
