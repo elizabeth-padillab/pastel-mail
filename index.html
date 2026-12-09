@@ -179,6 +179,8 @@ button:disabled {
     font-size: 13px;
     font-weight: 800;
     min-height: 20px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
 }
 
 .footer {
@@ -251,7 +253,7 @@ button:disabled {
             Enviar mensajito ♡
         </button>
 
-        <p class="status" id="status"></p>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
 
     </form>
 
@@ -264,17 +266,26 @@ button:disabled {
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
 <script>
-const SERVICE_ID = "service_ygtmf2e";
-const TEMPLATE_ID = "template_rghjxgj ";
-const PUBLIC_KEY = "BW06FDYWbkyiZKnj6";
-
-emailjs.init({
-    publicKey: PUBLIC_KEY
-});
+const SERVICE_ID = "TU_ID_DE_SERVICIO";
+const TEMPLATE_ID = "TU_ID_DE_PLANTILLA";
+const PUBLIC_KEY = "TU_CLAVE_PUBLICA";
 
 const form = document.getElementById("email-form");
 const button = document.getElementById("send-button");
 const status = document.getElementById("status");
+
+function showError(message) {
+    status.textContent = message;
+    status.style.color = "#c34d70";
+}
+
+if (typeof emailjs === "undefined") {
+    showError("No se pudo cargar EmailJS. Comprueba tu conexión a internet.");
+} else {
+    emailjs.init({
+        publicKey: PUBLIC_KEY
+    });
+}
 
 form.addEventListener("submit", async function(event) {
     event.preventDefault();
@@ -292,7 +303,15 @@ form.addEventListener("submit", async function(event) {
     };
 
     try {
-        await emailjs.send(
+        if (
+            SERVICE_ID === "service_ygtmf2e" ||
+            TEMPLATE_ID === "template_rghjxgj" ||
+            PUBLIC_KEY === "BW06FDYWbkyiZKnj6"
+        ) {
+            throw new Error("Faltan los identificadores reales de EmailJS en el código.");
+        }
+
+        const response = await emailjs.send(
             SERVICE_ID,
             TEMPLATE_ID,
             templateParams
@@ -303,9 +322,17 @@ form.addEventListener("submit", async function(event) {
         form.reset();
 
     } catch (error) {
-        console.error(error);
-        status.textContent = "No se pudo enviar. Inténtalo nuevamente.";
-        status.style.color = "#ce829e";
+        console.error("Error de EmailJS:", error);
+
+        const errorCode = error?.status || "Sin código";
+        const errorMessage = error?.text || error?.message || "Error desconocido";
+
+        showError(
+            "No se pudo enviar. Código: " +
+            errorCode +
+            ". Motivo: " +
+            errorMessage
+        );
 
     } finally {
         button.disabled = false;
